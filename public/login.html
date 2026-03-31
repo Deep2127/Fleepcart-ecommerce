@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<title>Login — Fleepcart</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-page">
+	<div class="auth-left">
+		<h1>Fleepcart</h1>
+		<p>Login to access your orders, wishlist and personalised recommendations.</p>
+	</div>
+	<div class="auth-right">
+		<div class="auth-box">
+			<h2>Welcome back</h2>
+			<p class="auth-sub">Sign in to your account</p>
+			<div class="auth-error" id="authError"></div>
+			<div class="form-group">
+				<label>Email</label>
+				<input type="email" id="email" placeholder="you@example.com">
+			</div>
+			<div class="form-group">
+				<label>Password</label>
+				<input type="password" id="password" placeholder="Enter your password">
+			</div>
+			<button class="auth-submit" onclick="handleLogin()">Login</button>
+			<div class="auth-footer">
+				New to Fleepcart? <a href="register.html">Create an account</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="script.js"></script>
+<script>
+	redirectIfLoggedIn();
+</script>
+
+</body>
+</html>

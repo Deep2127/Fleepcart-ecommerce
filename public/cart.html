@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<title>Cart — Fleepcart</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+	<a href="index.html" class="navbar-logo">
+		<span>Fleepcart</span>
+		<span>Smart Shopping, Delivered</span>
+	</a>
+	<div class="navbar-search">
+		<input type="text" placeholder="Search for products, brands and more…">
+		<button>⌕</button>
+	</div>
+	<div class="navbar-actions">
+		<div id="authButtons"></div>
+		<a href="cart.html" class="nav-link">
+			🛍 Cart <span class="cart-count" id="cartCount">0</span>
+		</a>
+	</div>
+</nav>
+
+<div class="cart-page">
+	<div class="cart-items">
+		<div class="cart-header">My Cart (<span id="cartItemCount">0</span> items)</div>
+		<div id="cartBody"></div>
+		
+        <div style="padding: 24px; border-top: 1px solid var(--border); background: #fafafa;">
+            <h3 style="margin-bottom: 15px; color: #333; font-size: 16px;">Delivery Address</h3>
+            
+            <select id="deliveryAddress" style="width: 100%; padding: 12px; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 10px; font-size: 14px; background: white; cursor: pointer;">
+                <option value="">-- Loading addresses... --</option>
+            </select>
+            
+            <button onclick="document.getElementById('newAddressForm').style.display='block'" style="background: none; border: none; color: #2874f0; font-weight: bold; cursor: pointer; margin-bottom: 20px;">+ Add New Address</button>
+            
+            <div id="newAddressForm" style="display: none; margin-bottom: 20px; padding: 15px; border: 1px dashed #ccc; border-radius: 8px; background: white;">
+                <textarea id="newAddressInput" placeholder="Enter your full home or work address..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; resize: vertical; min-height: 80px; margin-bottom: 10px; font-family: inherit;"></textarea>
+                <button onclick="saveNewAddress()" style="padding: 8px 16px; background: #388e3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Save Address</button>
+                <button onclick="document.getElementById('newAddressForm').style.display='none'" style="padding: 8px 16px; background: white; color: #333; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; margin-left: 10px;">Cancel</button>
+            </div>
+            
+            <div style="display:flex; justify-content:flex-end;">
+                <button class="checkout-btn" style="width:auto; padding:14px 48px; border-radius:50px; cursor: pointer;" onclick="handleCheckout()">
+                    Place Order
+                </button>
+            </div>
+        </div>
+	</div>
+
+	<div class="price-box">
+		<div class="price-box-header">Price Details</div>
+		<div class="price-row">
+			<span>Price (<span id="priceItemCount">0</span> items)</span>
+			<span>₹<span id="totalMRP">0</span></span>
+		</div>
+		<div class="price-row">
+			<span>Discount</span>
+			<span class="saved">− ₹<span id="totalDiscount">0</span></span>
+		</div>
+		<div class="price-row">
+			<span>Delivery</span>
+			<span id="deliveryCharge">₹40</span>
+		</div>
+		<div class="price-row total">
+			<span>Total Amount</span>
+			<span>₹<span id="finalTotal">0</span></span>
+		</div>
+		<div style="padding:12px 22px;font-size:13px;color:var(--green);font-weight:600;">
+			You save ₹<span id="savingsDisplay">0</span> on this order 🎉
+		</div>
+	</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+	initCartPage();
+</script>
+
+</body>
+</html>
